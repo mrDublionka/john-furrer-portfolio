@@ -1,0 +1,54 @@
+{
+  "mindset": [
+    {
+      "title": "Architecture First",
+      "text": "I plan the architecture before writing code and pick the stack that fits it best, not the other way around."
+    },
+    {
+      "title": "Performance Is Business",
+      "text": "I write code with performance in mind from the start. My suggestions aren't limited to frontend — I work with backend teams to improve the full pipeline."
+    },
+    {
+      "title": "System Design & Documentation",
+      "text": "For complex flows I draw system designs. It helps me communicate with clients clearly and leaves real documentation for the developers who maintain the project after me."
+    },
+    {
+      "title": "Not Just a Coder",
+      "text": "I stay aware of the business process, talk directly to clients, and help them make the right decisions — not just technical ones."
+    },
+    {
+      "title": "Mentoring",
+      "text": "Teaching background. I've mentored juniors and helped them build attention to detail, a testing mindset, and the ability to find creative solutions."
+    },
+    {
+      "title": "Calm Under Pressure",
+      "text": "Good at debugging production issues without panic. Research first, then decide — trade-offs are made after understanding the problem, not before."
+    }
+  ],
+  "categories": [
+    {
+      "name": "Frontend",
+      "items": ["React", "Next.js", "TypeScript", "JavaScript", "HTML / CSS", "Tailwind CSS", "MUI", "shadcn"]
+    },
+    {
+      "name": "State & Forms",
+      "items": ["Redux", "MobX", "Jotai", "React Hook Form", "Zod", "TanStack Table", "React Query"]
+    },
+    {
+      "name": "Mobile",
+      "items": ["Flutter", "Dart", "Swift", "Kotlin", "Riverpod", "WebSockets", "Dio"]
+    },
+    {
+      "name": "Testing",
+      "items": ["Jest", "React Testing Library", "Cypress", "Vitest"]
+    },
+    {
+      "name": "Backend & APIs",
+      "items": ["Node.js", "REST", "GraphQL", "PostgreSQL", "MongoDB", "Firebase"]
+    },
+    {
+      "name": "DevOps & Tools",
+      "items": ["Git", "Docker", "CI/CD", "AWS", "Figma", "Sentry"]
+    }
+  ]
+}

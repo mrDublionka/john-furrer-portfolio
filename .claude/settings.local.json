@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx next:*)",
+      "Bash(node -e \"JSON.parse\\(require\\(''fs''\\).readFileSync\\(''public/data/portfolio.json'',''utf-8''\\)\\); console.log\\(''Valid JSON -'', JSON.parse\\(require\\(''fs''\\).readFileSync\\(''public/data/portfolio.json'',''utf-8''\\)\\).projects.length, ''projects''\\)\")",
+      "WebSearch",
+      "Bash(npm list:*)",
+      "Bash(npm install:*)"
+    ]
+  }
+}
