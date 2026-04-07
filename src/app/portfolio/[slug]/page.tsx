@@ -425,6 +425,7 @@ export default async function ProjectPage({
                 <span className="text-[10px] uppercase tracking-[0.2em] text-muted">
                   &larr; Previous
                 </span>
+
                 <p className="mt-[8px] text-sm sm:type-h3 font-semibold group-hover:text-accent transition-colors">
                   {prev.title}
                 </p>
