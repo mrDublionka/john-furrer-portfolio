@@ -419,6 +419,7 @@ export default async function ProjectPage({
           <div className="max-w-[1200px] mx-auto grid grid-cols-2 divide-x divide-primary/10">
             {prev ? (
               <Link
+
                 href={`/portfolio/${prev.slug}`}
                 className="group py-[34px] sm:py-[55px] pr-[21px] sm:pr-[34px]"
               >
