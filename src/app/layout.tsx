@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -10,7 +9,18 @@ const geistSans = Geist({
 
 export const metadata: Metadata = {
   title: "Ion Cojocari — Web & Flutter Developer",
-  description: "Portfolio of Ion Cojocari, a web developer and Flutter developer.",
+  description: "Web and Flutter developer building fast, clean digital products. React, Next.js, TypeScript, Flutter.",
+  metadataBase: new URL("https://ioncojocari.dev"),
+  openGraph: {
+    title: "Ion Cojocari — Web & Flutter Developer",
+    description: "Web and Flutter developer building fast, clean digital products.",
+    siteName: "Ion Cojocari Portfolio",
+    type: "website",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
@@ -21,7 +31,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        <SmoothScroll />
         {children}
       </body>
     </html>

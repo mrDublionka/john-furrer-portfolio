@@ -20,9 +20,13 @@ interface Project {
   year: string;
 }
 
+let cachedProjects: Project[] | null = null;
+
 function getProjects(): Project[] {
+  if (cachedProjects) return cachedProjects;
   const filePath = join(process.cwd(), "public", "data", "portfolio.json");
-  return JSON.parse(readFileSync(filePath, "utf-8")).projects;
+  cachedProjects = JSON.parse(readFileSync(filePath, "utf-8")).projects;
+  return cachedProjects!;
 }
 
 function imageExists(imagePath: string): boolean {
@@ -210,8 +214,7 @@ export default async function ProjectPage({
                         height={1100}
                         className="w-full h-full object-cover object-top"
                         priority
-                        unoptimized
-                      />
+                              />
                     </div>
                   </div>
                 </div>
@@ -230,7 +233,6 @@ export default async function ProjectPage({
                 height={729}
                 className="object-contain object-top m-auto w-full max-w-[914px]"
                 priority
-                unoptimized
               />
               <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/90 to-surface/30" />
             </div>
@@ -316,8 +318,7 @@ export default async function ProjectPage({
                       height={1100}
                       className="w-full h-auto"
                       priority
-                      unoptimized
-                    />
+                          />
                   </div>
                 </div>
               </div>

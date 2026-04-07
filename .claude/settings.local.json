@@ -6,7 +6,9 @@
       "WebSearch",
       "Bash(npm list:*)",
       "Bash(npm install:*)",
-      "Bash(npm ls:*)"
+      "Bash(npm ls:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(ls C:/Users/ion.cojocari/WebstormProjects/john-furrer-portfolio/src/app/sitemap*)"
     ]
   }
 }
