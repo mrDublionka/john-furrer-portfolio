@@ -3,6 +3,7 @@ import { join } from "path";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import LazyImage from "@/components/LazyImage";
 import type { Metadata } from "next";
 
 interface Project {
@@ -70,6 +71,9 @@ export default async function ProjectPage({
   const next = idx < projects.length - 1 ? projects[idx + 1] : null;
 
   const hasImage = project.image && imageExists(project.image);
+
+  const blurSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="#e5e5e5"/></svg>`;
+  const blurDataURL = `data:image/svg+xml;base64,${Buffer.from(blurSvg).toString("base64")}`;
 
   const shapeColors = ["bg-accent", "bg-accent-blue", "bg-accent-yellow"];
   const color = shapeColors[idx % 3];
@@ -207,13 +211,15 @@ export default async function ProjectPage({
                 <div className="absolute right-[8%] top-[55px] h-[75%] aspect-[538/1100] z-10">
                   <div className="absolute inset-0 border-[6px] border-primary/90 rounded-[34px] overflow-hidden bg-primary/5">
                     <div className="absolute inset-[3px] rounded-[28px] overflow-hidden">
-                      <Image
+                      <LazyImage
                         src={project.image!}
                         alt=""
                         width={538}
                         height={1100}
                         className="w-full h-full object-cover object-top"
                         priority
+                        placeholder="blur"
+                        blurDataURL={blurDataURL}
                               />
                     </div>
                   </div>
@@ -226,13 +232,15 @@ export default async function ProjectPage({
           )}
           {hasImage && project.imageType !== "mobile" && (
             <div className="absolute inset-0">
-              <Image
+              <LazyImage
                 src={project.image!}
                 alt=""
                 width={914}
                 height={729}
                 className="object-contain object-top m-auto w-full max-w-[914px]"
                 priority
+                placeholder="blur"
+                blurDataURL={blurDataURL}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/90 to-surface/30" />
             </div>
@@ -311,13 +319,15 @@ export default async function ProjectPage({
 
                   {/* Phone frame */}
                   <div className="relative w-[200px] sm:w-[240px] border-[5px] border-primary/90 rounded-[28px] overflow-hidden z-10">
-                    <Image
+                    <LazyImage
                       src={project.image!}
                       alt=""
                       width={538}
                       height={1100}
                       className="w-full h-auto"
                       priority
+                      placeholder="blur"
+                      blurDataURL={blurDataURL}
                           />
                   </div>
                 </div>
