@@ -41,7 +41,7 @@ export default function Home() {
     <>
       {/* ── Navigation ── */}
       <nav className="fixed top-0 w-full bg-surface/80 backdrop-blur-md z-50">
-        <div className="max-w-[1200px] mx-auto flex items-center justify-between px-4 py-3 sm:px-[34px] sm:py-[21px]">
+        <div className="max-w-[1200px] mx-auto flex items-center justify-between px-[8px] py-3 sm:px-[20px] lg:px-[34px] sm:py-[21px]">
           <a
             href="#top"
             className="text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase text-primary"
@@ -72,7 +72,7 @@ export default function Home() {
       {/* ── Hero ── */}
       <section
         id="top"
-        className="relative min-h-screen flex items-center sm:items-end overflow-hidden grid-golden"
+        className="relative min-h-[70vh] sm:min-h-screen flex items-center sm:items-end overflow-hidden grid-golden"
       >
         {/* Fibonacci-sized filled shapes — large ones hidden on mobile */}
         <ParallaxShape speed={-0.015} className="hidden sm:block absolute top-[89px] right-[8%] w-[233px] h-[233px] shape-circle bg-accent/[0.08]" />
@@ -92,7 +92,7 @@ export default function Home() {
         {/* Thin vertical rule at golden position */}
         <div className="absolute left-[38.2%] top-[89px] bottom-[89px] w-px bg-primary/[0.06]" />
 
-        <div className="relative z-10 px-[34px] sm:px-[55px] pb-[89px] max-w-[1200px] mx-auto w-full">
+        <div className="relative z-10 px-[8px] sm:px-[20px] lg:px-[55px] pb-[34px] sm:pb-[89px] max-w-[1200px] mx-auto w-full">
           {/* Eyebrow */}
           <p className="text-xs uppercase tracking-[0.3em] text-muted mb-[21px] flex items-center gap-[13px]">
             <span className="w-[34px] h-[2px] bg-accent" />
@@ -124,7 +124,7 @@ export default function Home() {
       </section>
 
       {/* ── Portfolio ── */}
-      <section id="portfolio" className="relative py-[89px] sm:py-[144px] px-[34px] sm:px-[55px] overflow-hidden">
+      <section id="portfolio" className="relative py-[34px] sm:py-[89px] lg:py-[144px] px-[8px] sm:px-[20px] lg:px-[55px] overflow-hidden">
         {/* Background shapes */}
         <ParallaxShape speed={-0.06} className="absolute top-[55px] right-[5%] w-[144px] h-[144px] shape-circle bg-accent/[0.04]" />
         <ParallaxShape speed={0.07} className="absolute bottom-[89px] left-[3%] w-[89px] h-[89px] bg-accent-blue/[0.05] -rotate-6" />
@@ -202,7 +202,7 @@ export default function Home() {
       {/* ── Stack ── */}
       <section
         id="stack"
-        className="relative py-[89px] sm:py-[144px] px-[34px] sm:px-[55px] bg-surface overflow-hidden grid-golden border-t border-primary/10"
+        className="relative py-[89px] sm:py-[144px] px-[8px] sm:px-[20px] lg:px-[55px] bg-surface overflow-hidden grid-golden border-t border-primary/10"
       >
         {/* Background shapes */}
         <ParallaxShape speed={0.05} className="absolute top-[55px] left-[8%] w-[89px] h-[89px] shape-circle bg-accent/[0.04]" />
@@ -311,7 +311,7 @@ export default function Home() {
       </section>
 
       {/* ── Contact ── */}
-      <section id="contact" className="relative py-[89px] sm:py-[144px] px-[34px] sm:px-[55px] border-t border-primary/10">
+      <section id="contact" className="relative py-[89px] sm:py-[144px] px-[8px] sm:px-[20px] lg:px-[55px] border-t border-primary/10">
         <div className="max-w-[1200px] mx-auto">
           <div className="flex items-center gap-[13px] mb-[34px] sm:mb-[55px]">
             <span className="w-[8px] h-[8px] shape-triangle bg-accent-yellow" />
@@ -357,7 +357,7 @@ export default function Home() {
       </section>
 
       {/* ── Footer ── */}
-      <footer className="py-[21px] px-[34px] sm:px-[55px] border-t border-primary/10">
+      <footer className="py-[21px] px-[8px] sm:px-[20px] lg:px-[55px] border-t border-primary/10">
         <div className="max-w-[1200px] mx-auto flex items-center justify-between">
           <p className="text-[10px] text-muted/50 uppercase tracking-[0.15em]">
             &copy; 2026 Ion Cojocari

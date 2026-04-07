@@ -4,12 +4,12 @@
       "slug": "win2-online-casino",
       "title": "WIN2 Online Casino",
       "description": "Online casino platform for Romanian players. Covers games, promotions, raffles, account management, VIP rewards, and responsible gambling. Serves thousands of users, deployed as a static site on CDN.",
-      "image": "/images/projects/joker.png",
+      "image": "/images/projects/win2.webp",
       "challenge": "Making a data-heavy site with lots of pages, images, and third-party integrations feel fast, smooth, and responsive for the end user.",
       "approach": "Code Splitting & Bundle Optimization\nCode splitting played a big role — each page loads only what it needs. Dynamic imports, pre-computed lightweight JSON files instead of raw data on the client, and lazy initialization for third-party SDKs like analytics and monitoring.\n\nRendering Performance\nLazy loading for images, deferred rendering for off-screen sections, and viewport-gated components so the browser only works on what the user can actually see.",
       "outcome": "Performance Lighthouse metrics around 85 on mobile, that puts the website above of all simmilar projects. SEO done right — Schema.org markup, meta tags, the whole thing. Site loads fast, runs smooth, players enjoy using it.",
       "tech": ["Next.js", "TypeScript", "Redux", "MUI", "Tailwind"],
-      "url": "www.win2.ro",
+      "url": "https://www.win2.ro",
       "urlNote": "Available only in Romania, use VPN",
       "year": "2025"
     },
@@ -17,12 +17,12 @@
       "slug": "joker-online-casino",
       "title": "Joker Online Casino",
       "description": "Online casino for the Romanian market. Games, promotions, account pages, VIP program, responsible gambling — the full package. Built on a shared platform, rebranded with its own theme and identity.",
-      "image": "/images/projects/joker.png",
+      "image": "/images/projects/joker.webp",
       "challenge": "Making a data-heavy site with lots of pages, images, and third-party integrations feel fast, smooth, and responsive for the end user.",
       "approach": "Code Splitting & Bundle Optimization\nCode splitting played a big role — each page loads only what it needs. Dynamic imports, pre-computed lightweight JSON files instead of raw data on the client, and lazy initialization for third-party SDKs like analytics and monitoring.\n\nRendering Performance\nLazy loading for images, deferred rendering for off-screen sections, and viewport-gated components so the browser only works on what the user can actually see.",
       "outcome": "Performance Lighthouse metrics around 85 on mobile, that puts the website above of all simmilar projects. SEO done right — Schema.org markup, meta tags, the whole thing. Site loads fast, runs smooth, players enjoy using it.",
       "tech": ["Next.js", "TypeScript", "Redux", "MUI", "Tailwind"],
-      "url": "www.jokercasino.ro",
+      "url": "https://www.jokercasino.ro",
       "urlNote": "Available only in Romania, use VPN",
       "year": "2025"
     },
@@ -31,12 +31,12 @@
       "slug": "ecredit-cabinet",
       "title": "eCredit Cabinet",
       "description": "Client-facing lending platform where users apply for credits and credit lines, go through identity verification, sign contracts, and manage their payments. Lots of moving parts — every entity has multiple statuses and the UI needs to handle all of them.",
-      "image": "/images/projects/ecredit.png",
+      "image": "/images/projects/ecredit.webp",
       "challenge": "The overall complexity. Credit applications go through many stages — from submission to approval to cashout — and then become credits with payment history and progress tracking. Credit lines add another layer: multiple active lines, each with its own transactions and statuses. On top of that, KYC with document scanning (Regula) and liveness detection (AWS) can take time and fail in many ways, so the UI has to handle pending states, retries, and errors gracefully. Even login has two paths — OTP and PIN.",
       "approach": "Status Handling\nEvery screen is built around statuses — applications, KYC, credits, credit lines, transactions. Statuses are connected across flows, so the UI has to track all of them together.\n\nKYC & Liveness\nDocument scan via Regula SDK, then face liveness via AWS Amplify. The process can take a while so there's a pending state with polling until the backend confirms. Handling multiple payment methods, each with its own flow, for \nUsers to pay back their credits through the platform, and for the company to send approved loan money to the user. \n\nPDF Contracts\nBuilt a custom PDF viewer since Chrome dropped iframe PDF support. Works on desktop and mobile with zoom and navigation.",
       "outcome": "A full lending platform with KYC, contract signing, credit management, credit lines, payment processing, and a lot of attention to detail across all the different states a user can be in.",
       "tech": ["React", "TypeScript", "Vite", "Jotai", "MUI"],
-      "url": "ecredit.md",
+      "url": "https://client.easycredit.md",
       "urlNote": "Available only in Moldova (Republic of), use VPN",
       "year": "2024"
     },
@@ -44,19 +44,20 @@
       "slug": "ecredit-app",
       "title": "eCredit Mobile App",
       "description": "Mobile version of the eCredit lending platform for iOS and Android. Same lending flow as the web — apply for credits, KYC, contract signing, payments — but native.",
-      "image": "/images/projects/ecredit.png",
+      "image": "/images/projects/ecredit_app.webp",
+      "imageType": "mobile",
       "challenge": "A lending app with many flows — applications, KYC, credit lines, payments — each with multiple statuses that depend on each other. The hardest part was KYC: the Regula document scanner and AWS liveness SDK had to be integrated natively in Swift and Kotlin, then bridged to Flutter through platform channels.",
       "approach": "Native Channels\nRegula and AWS Liveness don't have Flutter plugins, so both were integrated natively — Swift for iOS, Kotlin for Android — and connected to Flutter via platform channels. Getting both to work reliably on both platforms was the hardest part of the project.\n\nLending Flow\nSame as the web: applications, credit lines, contract signing, payment history. All built in Flutter with the same status-driven logic.",
       "outcome": "Full lending app on iOS and Android with native KYC, contract signing, and credit management.",
       "tech": ["Flutter", "Dart", "Swift", "Kotlin", "Firebase", "Sentry"],
-      "url": "#",
+      "url": "https://play.google.com/store/apps/details?id=md.easycredit.ecredit",
       "year": "2024"
     },
     {
       "slug": "ecredit-cabinet-admin",
       "title": "eCredit Cabinet — Admin Dashboard",
       "description": "Admin dashboard for a fintech lending platform. Managers use a live diagram to see where users are getting stuck in the lending flow, pick up auto-generated tasks to resolve issues, and pull reports on KYC and credit activity.",
-      "image": "/images/projects/ecredit-admin.png",
+      "image": "/images/projects/admin_ecredit.png",
       "challenge": "No designer on the team — just a brand guideline and a bit of UX experience. Every screen, layout, and interaction had to be figured out during development. On top of that, the dashboard needed to show live status of user flows (KYC, document checks, loan processing, contract signing) without page refreshes, and support different manager roles with different levels of access.",
       "approach": "UI & Layout\nDesigned all screens myself using the brand guidelines as a base.\n\nLive Workflow Diagram\nA React Flow diagram shows the full user journey — login → KYC → credit application → contract signing → money cashout. Each step shows how many users are stuck or have errors there, so managers see at a glance where things go wrong. Task Management\nWhen a user runs into a problem, a task is automatically created. Admins can assign it to a manager, or managers can pick it up themselves. Clicking a task takes you straight to the details of that user's issue. Once fixed, the manager marks it done. Dashboard contains also report pages for KYC and credit reports over longer periods, built as charts and paginated grids — helps the company track trends and spot issues early.",
       "outcome": "30+ page admin dashboard used daily by the operations team to monitor the lending pipeline, handle user issues, and review company-wide reports.",
@@ -75,7 +76,6 @@
         "Sentry",
         "ChartJS"
       ],
-      "url": "ecredit-admin.md",
       "year": "2024"
     },
 
@@ -83,7 +83,8 @@
       "slug": "win2-casino-app",
       "title": "WIN2 Casino Flutter App",
       "description": "Casino app for Romanian players on iOS and Android. Games, live casino, deposits and withdrawals, VIP rewards, push notifications, in-app support — all with real-time updates.",
-      "image": "/images/projects/win2.png",
+      "image": "/images/projects/win2app.webp",
+      "imageType": "mobile",
       "challenge": "Everything has to feel live — balance, jackpots, VIP status — all updating in real time through WebSockets. The game catalog has hundreds of titles that need to load fast and stay fresh. Five different payment providers behind one UI. And responsible gambling rules (self-exclusion, deposit limits, geolocation) add constraints across the whole app.",
       "approach": "Real-Time Updates\nThree WebSocket connections run in parallel — one for user balance, one for jackpots and winners, one for VIP/loyalty. Balance changes animate live so the player sees it right away.\n\nGame Catalog\nCached locally and synced every few seconds. The app stays fast even on bad connection — it shows what it has and updates in the background.\n\nPayments\nFive providers (Checkout.com, Nuvei, Paysafe, Apple Pay, local methods) configured through CMS, so payment options can be changed without releasing a new version.\n\nResponsible Gambling\nSelf-exclusion, deposit limits, geolocation checks — built into the routing and API layer so they can't be skipped.",
       "outcome": "Production casino app on iOS and Android with real-time data, five payment providers, VIP progression, push notifications, in-app support, and full responsible gambling compliance.",
@@ -100,7 +101,7 @@
         "Smartico",
         "Zendesk"
       ],
-      "url": "win2.md",
+      "url": "https://play.google.com/store/apps/details?id=com.win2.ro.casino",
       "year": "2024"
     },
 
@@ -108,7 +109,8 @@
       "slug": "bolt-manager",
       "title": "Bolt Manager",
       "description": "Mobile app for Bolt scooter drivers in Moldova. Guides them through their daily shift — pick a car, take condition photos, deploy scooters to locations, report damage, and sign off. Every step needs photo proof.",
-      "image": "/images/projects/bolt.png",
+      "image": "/images/projects/bolt_app.webp",
+      "imageType": "mobile",
       "challenge": "Drivers work in the field with bad connectivity. The app needs to handle photo uploads without freezing, survive crashes mid-shift without losing progress, and always show an up-to-date task list.",
       "approach": "Photo Uploads\nPhotos are compressed before upload and sent in batches. If one fails, the rest still go through. Progress is shown per image.\n\nShift Continuity\nThe app saves the shift state locally. If it crashes or restarts, the driver picks up where they left off instead of starting over.\n\nOffline Handling\nWhen connection drops, the app shows what it has cached. Tasks stay visible so the driver doesn't lose track.\n\nDamage Reporting\nA simple step-by-step flow: take photos, pick the damage type, scan the vehicle QR code. Quick to fill in even under time pressure.",
       "outcome": "Production app used daily by Bolt scooter drivers — covers the full shift from start to finish with photo proof at every step.",
@@ -120,7 +122,7 @@
         "SharedPreferences",
         "ConnectivityPlus"
       ],
-      "url": "bolt.md",
+      "url": "https://play.google.com/store/apps/details?id=ee.mtakso.client&pli=1",
       "year": "2023"
     }
 

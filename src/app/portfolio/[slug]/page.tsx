@@ -16,6 +16,7 @@ interface Project {
   tech: string[];
   url: string;
   urlNote?: string;
+  imageType?: "mobile" | "web";
   year: string;
 }
 
@@ -73,7 +74,7 @@ export default async function ProjectPage({
     <>
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-surface/80 backdrop-blur-md z-50">
-        <div className="max-w-[1200px] mx-auto flex items-center justify-between px-4 py-3 sm:px-[34px] sm:py-[21px]">
+        <div className="max-w-[1200px] mx-auto flex items-center justify-between px-[8px] py-3 sm:px-[20px] lg:px-[34px] sm:py-[21px]">
           <Link
             href="/#portfolio"
             className="text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase text-primary flex items-center gap-[8px]"
@@ -91,18 +92,146 @@ export default async function ProjectPage({
 
       <main className="min-h-screen pt-[55px] sm:pt-[89px]">
         {/* ── Hero with background image ── */}
-        <section className="relative px-5 sm:px-[89px] pt-[89px] pb-[55px] sm:pt-[110px] sm:pb-[89px] overflow-hidden min-h-[50vh] flex items-end">
+        <section className={`relative px-[8px] sm:px-[20px] lg:px-[89px] pt-[34px] sm:pt-[89px] lg:pt-[110px] pb-[34px] sm:pb-[55px] lg:pb-[89px] overflow-hidden flex ${project.imageType === "mobile" ? "lg:min-h-screen items-start" : "min-h-[50vh] items-end"} grid-golden`}>
           {/* Background image — faded, atmospheric */}
-          {hasImage && (
+          {hasImage && project.imageType === "mobile" && (
+            <div className="absolute inset-0 pointer-events-none hidden lg:block">
+              <div className="max-w-[1200px] mx-auto relative h-full">
+
+                {/* ═══ SOLID LINES FROM PHONE LEFT ═══ */}
+                <div className="absolute top-[18%] right-[25%] w-[12%] h-[2px] bg-accent-blue/30" />
+                <div className="absolute top-[42%] right-[25%] w-[15%] h-[2px] bg-accent-blue/15" />
+                <div className="absolute top-[68%] right-[25%] w-[10%] h-[2px] bg-accent-blue/12" />
+
+                {/* ═══ DASHED LINES FROM PHONE LEFT ═══ */}
+                <div className="absolute top-[25%] right-[25%] w-[18%] border-t-2 border-dashed border-accent-blue/20" />
+                <div className="absolute top-[55%] right-[25%] w-[12%] border-t-2 border-dashed border-accent-blue/15" />
+                <div className="absolute top-[80%] right-[25%] w-[8%] border-t-2 border-dashed border-accent-blue/10" />
+
+                {/* ═══ SOLID LINES FROM PHONE RIGHT ═══ */}
+                <div className="absolute top-[22%] right-0 w-[8%] h-[2px] bg-accent-blue/30" />
+                <div className="absolute top-[52%] right-0 w-[7%] h-[2px] bg-accent-blue/20" />
+
+                {/* ═══ DASHED LINES FROM PHONE RIGHT ═══ */}
+                <div className="absolute top-[35%] right-0 w-[6%] border-t-2 border-dashed border-accent-blue/20" />
+                <div className="absolute top-[65%] right-0 w-[5%] border-t-2 border-dashed border-accent-blue/12" />
+                <div className="absolute top-[78%] right-0 w-[6%] border-t-2 border-dashed border-accent-blue/10" />
+
+                {/* ═══ VERTICAL SOLID ═══ */}
+                <div className="absolute top-0 right-[12%] w-[2px] h-[13%] bg-accent-blue/25" />
+                <div className="absolute top-0 right-[22%] w-[2px] h-[10%] bg-accent-blue/15" />
+                <div className="absolute bottom-0 right-[13%] w-[2px] h-[16%] bg-accent-blue/20" />
+
+                {/* ═══ VERTICAL DASHED ═══ */}
+                <div className="absolute top-[2%] right-[17%] h-[8%] border-l-2 border-dashed border-accent-blue/18" />
+                <div className="absolute bottom-[2%] right-[19%] h-[10%] border-l-2 border-dashed border-accent-blue/12" />
+                <div className="absolute bottom-[2%] right-[24%] h-[6%] border-l-2 border-dashed border-accent-blue/10" />
+
+                {/* ═══ CORNER BRACKETS ═══ */}
+                <div className="absolute top-[10%] right-[24%] w-[55px] h-[3px] bg-accent-blue/50" />
+                <div className="absolute top-[10%] right-[24%] w-[3px] h-[55px] bg-accent-blue/50" />
+                <div className="absolute top-[10%] right-[7%] w-[55px] h-[3px] bg-accent-blue/40" />
+                <div className="absolute top-[10%] right-[7%] w-[3px] h-[55px] bg-accent-blue/40" />
+                <div className="absolute bottom-[16%] right-[24%] w-[55px] h-[3px] bg-accent-blue/35" />
+                <div className="absolute bottom-[calc(16%+55px)] right-[24%] w-[3px] h-[55px] bg-accent-blue/35" />
+                <div className="absolute bottom-[16%] right-[7%] w-[55px] h-[3px] bg-accent-blue/30" />
+                <div className="absolute bottom-[calc(16%+55px)] right-[7%] w-[3px] h-[55px] bg-accent-blue/30" />
+
+                {/* ═══ DASHED OUTER BRACKETS ═══ */}
+                <div className="absolute top-[6%] right-[28%] w-[34px] border-t-2 border-dashed border-accent-blue/25" />
+                <div className="absolute top-[6%] right-[28%] h-[34px] border-l-2 border-dashed border-accent-blue/25" />
+                <div className="absolute top-[6%] right-[3%] w-[34px] border-t-2 border-dashed border-accent-blue/20" />
+                <div className="absolute top-[6%] right-[3%] h-[34px] border-l-2 border-dashed border-accent-blue/20" />
+                <div className="absolute bottom-[12%] right-[28%] w-[34px] border-t-2 border-dashed border-accent-blue/18" />
+                <div className="absolute bottom-[calc(12%+34px)] right-[28%] h-[34px] border-l-2 border-dashed border-accent-blue/18" />
+                <div className="absolute bottom-[12%] right-[3%] w-[34px] border-t-2 border-dashed border-accent-blue/15" />
+                <div className="absolute bottom-[calc(12%+34px)] right-[3%] h-[34px] border-l-2 border-dashed border-accent-blue/15" />
+
+                {/* ═══ CROSSHAIR ═══ */}
+                <div className="absolute top-[50%] right-[10%] w-[110px] h-[2px] bg-accent-blue/20 -translate-y-1/2" />
+                <div className="absolute top-[42%] right-[16%] w-[2px] h-[110px] bg-accent-blue/20" />
+                <div className="absolute top-[50%] right-[16%] w-[18px] h-[18px] shape-circle border-2 border-accent-blue/30 -translate-x-1/2 -translate-y-1/2" />
+                <div className="absolute top-[50%] right-[16%] w-[34px] h-[34px] shape-circle border-2 border-dashed border-accent-blue/15 -translate-x-1/2 -translate-y-1/2" />
+
+                {/* ═══ DIMENSION LABELS ═══ */}
+                <div className="absolute top-[12%] right-[28%] h-[60%] border-l-2 border-dashed border-accent-blue/12" />
+                <div className="absolute top-[12%] right-[27%] w-[13px] h-[2px] bg-accent-blue/30" />
+                <div className="absolute top-[72%] right-[27%] w-[13px] h-[2px] bg-accent-blue/30" />
+                <div className="absolute top-[40%] right-[30%] text-[9px] font-mono text-accent-blue/30 -rotate-90 origin-right">1100px</div>
+
+                <div className="absolute top-[6%] right-[8%] w-[15%] border-t-2 border-dashed border-accent-blue/12" />
+                <div className="absolute top-[5%] right-[8%] w-[2px] h-[13px] bg-accent-blue/30" />
+                <div className="absolute top-[5%] right-[23%] w-[2px] h-[13px] bg-accent-blue/30" />
+                <div className="absolute top-[3.5%] right-[13%] text-[9px] font-mono text-accent-blue/30">538px</div>
+
+                {/* ═══ GOLDEN RATIO DASHED ═══ */}
+                <div className="absolute top-[38.2%] right-[7%] w-[18%] border-t-2 border-dashed border-accent-blue/18" />
+                <div className="absolute top-[61.8%] right-[7%] w-[18%] border-t-2 border-dashed border-accent-blue/15" />
+                <div className="absolute top-[38.2%] right-[1%] text-[9px] font-mono text-accent-blue/30">φ</div>
+                <div className="absolute top-[61.8%] right-[1%] text-[9px] font-mono text-accent-blue/30">φ</div>
+
+                {/* ═══ DASHED DIAGONALS ═══ */}
+                <div className="absolute top-[10%] right-[24%] w-[18%] border-t border-dashed border-accent-blue/10 origin-top-right rotate-[25deg]" />
+                <div className="absolute bottom-[16%] right-[7%] w-[15%] border-t border-dashed border-accent-blue/8 origin-bottom-right -rotate-[20deg]" />
+
+                {/* ═══ SHAPES ═══ */}
+                <div className="absolute top-[18%] right-[37%] w-[13px] h-[13px] shape-circle bg-accent-blue/30" />
+                <div className="absolute top-[25%] right-[43%] w-[8px] h-[8px] shape-circle border-2 border-accent-blue/25" />
+                <div className="absolute top-[42%] right-[40%] w-[10px] h-[10px] shape-triangle bg-accent/25" />
+                <div className="absolute top-[55%] right-[37%] w-[8px] h-[8px] shape-circle border-2 border-accent-blue/20" />
+                <div className="absolute top-[68%] right-[35%] w-[10px] h-[10px] shape-triangle bg-accent-blue/20" />
+                <div className="absolute top-[80%] right-[33%] w-[8px] h-[8px] shape-circle bg-accent/15" />
+                <div className="absolute top-[22%] right-[2%] w-[10px] h-[10px] shape-circle bg-accent-blue/30" />
+                <div className="absolute top-[35%] right-[1%] w-[8px] h-[8px] shape-circle border-2 border-accent-blue/20" />
+                <div className="absolute top-[52%] right-[1%] w-[10px] h-[10px] bg-accent-blue/25" />
+                <div className="absolute top-[65%] right-[2%] w-[8px] h-[8px] shape-circle border-2 border-accent-blue/15" />
+                <div className="absolute top-[78%] right-[3%] w-[10px] h-[10px] shape-triangle bg-accent-blue/20" />
+
+                {/* ═══ OUTER FRAMES ═══ */}
+                <div className="absolute top-[8%] right-[4%] w-[24%] h-[76%] border-2 border-accent-blue/[0.07]" />
+                <div className="absolute top-[5%] right-[1%] w-[30%] h-[84%] border-2 border-dashed border-accent-blue/[0.12]" />
+
+                {/* ═══ ACCENT POPS ═══ */}
+                <div className="absolute top-[10%] right-[24%] w-[8px] h-[8px] shape-circle bg-accent/50" />
+                <div className="absolute bottom-[16%] right-[7%] w-[8px] h-[8px] bg-accent/40" />
+                <div className="absolute top-[38.2%] right-[25%] w-[5px] h-[21px] bg-accent/30" />
+                <div className="absolute top-[61.8%] right-[25%] w-[21px] h-[5px] bg-accent/25" />
+                <div className="absolute top-[10%] right-[7%] w-[5px] h-[13px] bg-accent/35" />
+                <div className="absolute bottom-[16%] right-[24%] w-[13px] h-[5px] bg-accent/30" />
+
+                {/* Phone mockup */}
+                <div className="absolute right-[8%] top-[55px] h-[75%] aspect-[538/1100] z-10">
+                  <div className="absolute inset-0 border-[6px] border-primary/90 rounded-[34px] overflow-hidden bg-primary/5">
+                    <div className="absolute inset-[3px] rounded-[28px] overflow-hidden">
+                      <Image
+                        src={project.image!}
+                        alt=""
+                        width={538}
+                        height={1100}
+                        className="w-full h-full object-cover object-top"
+                        priority
+                        unoptimized
+                      />
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+              {/* Bottom fade */}
+              <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent z-20" />
+            </div>
+          )}
+          {hasImage && project.imageType !== "mobile" && (
             <div className="absolute inset-0">
               <Image
                 src={project.image!}
                 alt=""
-                fill
-                className="object-contain object-top"
+                width={914}
+                height={729}
+                className="object-contain object-top m-auto w-full max-w-[914px]"
                 priority
+                unoptimized
               />
-              {/* Gradient fade to surface at bottom */}
               <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/90 to-surface/30" />
             </div>
           )}
@@ -112,7 +241,8 @@ export default async function ProjectPage({
           <div className={`absolute bottom-[34px] right-[25%] w-[34px] h-[34px] ${color}/10`} />
 
           <div className="max-w-[1200px] mx-auto relative z-10 w-full ">
-            <div className="sm:h-[30vw] h-[20vw] max-h-[250px]" />
+            {project.imageType !== "mobile" && <div className="sm:h-[30vw] h-[20vw] max-h-[250px]" />}
+            {project.imageType === "mobile" && <div className="h-[21px] lg:h-[144px]" />}
             {/* Eyebrow */}
             <div className="flex items-center gap-[13px] mb-[21px]">
               <span className={`w-[8px] h-[8px] ${idx % 3 === 0 ? "shape-circle" : idx % 3 === 2 ? "shape-triangle" : ""} ${color}`} />
@@ -122,7 +252,7 @@ export default async function ProjectPage({
               <span className="w-[34px] h-px bg-primary/20" />
             </div>
 
-            <h1 className="type-hero font-bold text-primary max-w-[800px]">
+            <h1 className="type-h1 font-bold text-primary max-w-[800px]">
               {project.title}
             </h1>
 
@@ -130,8 +260,71 @@ export default async function ProjectPage({
               {project.description}
             </p>
 
+            {/* Mobile app screenshot — small screens only */}
+            {project.imageType === "mobile" && hasImage && (
+              <div className="lg:hidden mt-[34px] flex justify-center">
+                <div className="relative p-[55px]">
+                  {/* Corner brackets — top-left */}
+                  <div className="absolute top-[21px] left-[21px] w-[34px] h-[3px] bg-accent-blue/40" />
+                  <div className="absolute top-[21px] left-[21px] w-[3px] h-[34px] bg-accent-blue/40" />
+                  {/* Corner brackets — top-right */}
+                  <div className="absolute top-[21px] right-[21px] w-[34px] h-[3px] bg-accent-blue/35" />
+                  <div className="absolute top-[21px] right-[21px] w-[3px] h-[34px] bg-accent-blue/35" />
+                  {/* Corner brackets — bottom-left */}
+                  <div className="absolute bottom-[21px] left-[21px] w-[34px] h-[3px] bg-accent-blue/30" />
+                  <div className="absolute bottom-[calc(21px+34px)] left-[21px] w-[3px] h-[34px] bg-accent-blue/30" />
+                  {/* Corner brackets — bottom-right */}
+                  <div className="absolute bottom-[21px] right-[21px] w-[34px] h-[3px] bg-accent-blue/25" />
+                  <div className="absolute bottom-[calc(21px+34px)] right-[21px] w-[3px] h-[34px] bg-accent-blue/25" />
+
+                  {/* Dashed outer brackets */}
+                  <div className="absolute top-[8px] left-[8px] w-[21px] border-t-2 border-dashed border-accent-blue/20" />
+                  <div className="absolute top-[8px] left-[8px] h-[21px] border-l-2 border-dashed border-accent-blue/20" />
+                  <div className="absolute top-[8px] right-[8px] w-[21px] border-t-2 border-dashed border-accent-blue/15" />
+                  <div className="absolute top-[8px] right-[8px] h-[21px] border-l-2 border-dashed border-accent-blue/15" />
+                  <div className="absolute bottom-[8px] left-[8px] w-[21px] border-t-2 border-dashed border-accent-blue/15" />
+                  <div className="absolute bottom-[calc(8px+21px)] left-[8px] h-[21px] border-l-2 border-dashed border-accent-blue/15" />
+                  <div className="absolute bottom-[8px] right-[8px] w-[21px] border-t-2 border-dashed border-accent-blue/12" />
+                  <div className="absolute bottom-[calc(8px+21px)] right-[8px] h-[21px] border-l-2 border-dashed border-accent-blue/12" />
+
+                  {/* Horizontal lines */}
+                  <div className="absolute top-[38.2%] left-0 w-[34px] h-[2px] bg-accent-blue/25" />
+                  <div className="absolute top-[38.2%] right-0 w-[34px] border-t-2 border-dashed border-accent-blue/20" />
+                  <div className="absolute top-[61.8%] left-0 w-[21px] border-t-2 border-dashed border-accent-blue/15" />
+                  <div className="absolute top-[61.8%] right-0 w-[21px] h-[2px] bg-accent-blue/15" />
+
+                  {/* Vertical lines */}
+                  <div className="absolute top-0 left-[38.2%] w-[2px] h-[34px] bg-accent-blue/20" />
+                  <div className="absolute bottom-0 right-[38.2%] h-[21px] border-l-2 border-dashed border-accent-blue/15" />
+
+                  {/* Shapes */}
+                  <div className="absolute top-[21px] left-[21px] w-[6px] h-[6px] shape-circle bg-accent/40" />
+                  <div className="absolute bottom-[21px] right-[21px] w-[6px] h-[6px] bg-accent/30" />
+                  <div className="absolute top-[38.2%] left-0 w-[6px] h-[6px] -translate-y-1/2 shape-circle bg-accent-blue/30" />
+                  <div className="absolute top-[61.8%] right-0 w-[6px] h-[6px] -translate-y-1/2 shape-triangle bg-accent-blue/25" />
+
+                  {/* Crosshair */}
+                  <div className="absolute top-[50%] left-[50%] w-[55px] h-[2px] bg-accent-blue/10 -translate-x-1/2 -translate-y-1/2" />
+                  <div className="absolute top-[50%] left-[50%] w-[2px] h-[55px] bg-accent-blue/10 -translate-x-1/2 -translate-y-1/2" />
+
+                  {/* Phone frame */}
+                  <div className="relative w-[200px] sm:w-[240px] border-[5px] border-primary/90 rounded-[28px] overflow-hidden z-10">
+                    <Image
+                      src={project.image!}
+                      alt=""
+                      width={538}
+                      height={1100}
+                      className="w-full h-auto"
+                      priority
+                      unoptimized
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Tech tags */}
-            <div className="mt-[34px] flex flex-wrap gap-[8px]">
+            <div className={`mt-[34px] flex flex-wrap gap-[8px] ${project.imageType === "mobile" ? "lg:max-w-[55%]" : ""}`}>
               {project.tech.map((t) => (
                 <span
                   key={t}
@@ -145,7 +338,7 @@ export default async function ProjectPage({
         </section>
 
         {/* Divider */}
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-[89px]">
+        <div className="max-w-[1200px] mx-auto px-[8px] sm:px-[20px] lg:px-[89px]">
           <div className="flex items-center gap-[5px]">
             <div className={`w-[89px] h-[3px] ${color}`} />
             <div className="w-[55px] h-[3px] bg-primary/10" />
@@ -154,7 +347,7 @@ export default async function ProjectPage({
         </div>
 
         {/* ── Case Study ── */}
-        <section className="px-5 sm:px-[89px] py-[55px] sm:py-[89px]">
+        <section className="px-[8px] sm:px-[20px] lg:px-[89px] py-[55px] sm:py-[89px]">
           <div className="max-w-[1200px] mx-auto">
             {/* Case study sections in a golden-ratio single column */}
             <div className="max-w-[740px] space-y-[55px] sm:space-y-[89px]">
@@ -201,7 +394,7 @@ export default async function ProjectPage({
             </div>
 
             {/* Visit link */}
-            {project.url !== "#" && (
+            {project.url && project.url !== "#" && (
               <div className="mt-[55px] max-w-[740px]">
                 <a
                   href={project.url}
@@ -222,7 +415,7 @@ export default async function ProjectPage({
         </section>
 
         {/* ── Prev / Next ── */}
-        <section className="border-t border-primary/10 px-5 sm:px-[89px]">
+        <section className="border-t border-primary/10 px-[8px] sm:px-[20px] lg:px-[89px]">
           <div className="max-w-[1200px] mx-auto grid grid-cols-2 divide-x divide-primary/10">
             {prev ? (
               <Link
@@ -232,7 +425,7 @@ export default async function ProjectPage({
                 <span className="text-[10px] uppercase tracking-[0.2em] text-muted">
                   &larr; Previous
                 </span>
-                <p className="mt-[8px] type-h3 font-semibold group-hover:text-accent transition-colors">
+                <p className="mt-[8px] text-sm sm:type-h3 font-semibold group-hover:text-accent transition-colors">
                   {prev.title}
                 </p>
               </Link>
@@ -247,7 +440,7 @@ export default async function ProjectPage({
                 <span className="text-[10px] uppercase tracking-[0.2em] text-muted">
                   Next &rarr;
                 </span>
-                <p className="mt-[8px] type-h3 font-semibold group-hover:text-accent transition-colors">
+                <p className="mt-[8px] text-sm sm:type-h3 font-semibold group-hover:text-accent transition-colors">
                   {next.title}
                 </p>
               </Link>
@@ -259,7 +452,7 @@ export default async function ProjectPage({
       </main>
 
       {/* Footer */}
-      <footer className="py-[34px] px-5 sm:px-[55px] border-t border-primary/10">
+      <footer className="py-[34px] px-[8px] sm:px-[20px] lg:px-[55px] border-t border-primary/10">
         <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-[13px]">
           <p className="text-xs text-muted uppercase tracking-[0.15em]">
             &copy; 2026 Ion Cojocari
